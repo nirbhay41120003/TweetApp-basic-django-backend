@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}TweetBoard | Timeline{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+    <h1 class="h2 mb-0">Timeline</h1>
+    <a class="btn btn-accent" href="{% url 'tweet_create' %}">Create Tweet</a>
+</div>
+
+<div class="d-grid gap-3">
+    {% for tweet in tweets %}
+        <article class="glass-card p-3 p-md-4">
+            <div class="d-flex justify-content-between align-items-start mb-2 gap-3">
+                <div>
+                    <h2 class="h5 mb-1">@{{ tweet.user.username }}</h2>
+                    <p class="text-secondary mb-0 small">{{ tweet.created_at|date:"M d, Y, h:i A" }}</p>
+                </div>
+                {% if request.user == tweet.user %}
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-outline-soft btn-sm">Edit</a>
+                        <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-outline-danger btn-sm">Delete</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <p class="mb-2 fs-6">{{ tweet.text }}</p>
+
+            {% if tweet.photo %}
+                <img src="{{ tweet.photo.url }}" alt="Tweet Photo" class="img-fluid rounded-4 border">
+            {% endif %}
+        </article>
+    {% empty %}
+        <section class="glass-card p-4 text-center">
+            <h2 class="h4 mb-2">No tweets yet</h2>
+            <p class="text-secondary mb-3">Be the first one to share an update.</p>
+            <a class="btn btn-accent" href="{% url 'tweet_create' %}">Post First Tweet</a>
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}

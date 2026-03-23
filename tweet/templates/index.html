@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}TweetBoard | Home{% endblock %}
+
+{% block content %}
+<section class="glass-card p-4 p-md-5 mb-4 overflow-hidden position-relative">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <span class="badge text-bg-light border mb-3">Mini social feed for your campus and team</span>
+            <h1 class="display-5 fw-semibold mb-3">Share short thoughts with photos in seconds.</h1>
+            <p class="lead text-secondary mb-4">
+                TweetBoard is your lightweight Django timeline where updates stay fast, simple, and visual.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'tweet_list' %}" class="btn btn-accent px-4 py-2">Explore Timeline</a>
+                <a href="{% url 'tweet_create' %}" class="btn btn-outline-soft px-4 py-2">Post a Tweet</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="glass-card p-4">
+                <h2 class="h5 mb-3">Why this UI works</h2>
+                <ul class="mb-0 text-secondary">
+                    <li>High readability with warm background and clear contrast</li>
+                    <li>Responsive cards and buttons tuned for desktop and mobile</li>
+                    <li>Focused writing flow with direct create and list actions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

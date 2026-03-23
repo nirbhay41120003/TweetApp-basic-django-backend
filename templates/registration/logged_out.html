@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block title %}TweetBoard | Logged Out{% endblock %}
+
+{% block content %}
+<section class="glass-card p-4 p-md-5" style="max-width: 560px; margin: 0 auto; text-align: center;">
+	<h1 class="h3 mb-2">You are logged out</h1>
+	<p class="text-secondary mb-4">Come back anytime to continue your timeline.</p>
+	<div class="d-flex gap-2 justify-content-center flex-wrap">
+		<a href="{% url 'login' %}" class="btn btn-accent px-4">Login Again</a>
+		<a href="{% url 'tweet_list' %}" class="btn btn-outline-soft">Go to Timeline</a>
+	</div>
+</section>
+{% endblock %}
